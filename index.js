@@ -55,14 +55,19 @@ mutation($id: ID!, $focalPointApp: Json!) {
         });
     
         for (const asset of assets) {
+          try {
             await client.request(UPDATE_MUTATION , {
               id: asset.id,
               focalPointApp: asset.focalPointAppLocal
             });
-            //console.log(`Migrated ${asset.id}`);
+            processed ++;
+            console.log(`Migrated ${asset.id} - ${processed}/${totalAssets}`);
+          } catch (error) {
+            console.error(`Error migrating ${asset.id}:`, error);
+          }
         }
     
-        processed += assets.length;
+        
         console.log(`Progress: ${processed}/${totalAssets}`);
       }
       console.log(`Migration complete.`);
